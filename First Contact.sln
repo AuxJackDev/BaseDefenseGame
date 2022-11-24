@@ -1,0 +1,27 @@
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2012
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "First Contact", "First Contact.csproj", "{87F340D7-89F6-4034-80D3-A6B662B06E24}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LiteNetLib", "..\LiteNetLib-master\LiteNetLib\LiteNetLib.csproj", "{D346296F-EA7C-40FA-88B5-5BB9B0C77064}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+	Debug|Any CPU = Debug|Any CPU
+	ExportDebug|Any CPU = ExportDebug|Any CPU
+	ExportRelease|Any CPU = ExportRelease|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{87F340D7-89F6-4034-80D3-A6B662B06E24}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{87F340D7-89F6-4034-80D3-A6B662B06E24}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{87F340D7-89F6-4034-80D3-A6B662B06E24}.ExportDebug|Any CPU.ActiveCfg = ExportDebug|Any CPU
+		{87F340D7-89F6-4034-80D3-A6B662B06E24}.ExportDebug|Any CPU.Build.0 = ExportDebug|Any CPU
+		{87F340D7-89F6-4034-80D3-A6B662B06E24}.ExportRelease|Any CPU.ActiveCfg = ExportRelease|Any CPU
+		{87F340D7-89F6-4034-80D3-A6B662B06E24}.ExportRelease|Any CPU.Build.0 = ExportRelease|Any CPU
+		{D346296F-EA7C-40FA-88B5-5BB9B0C77064}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D346296F-EA7C-40FA-88B5-5BB9B0C77064}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D346296F-EA7C-40FA-88B5-5BB9B0C77064}.ExportDebug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D346296F-EA7C-40FA-88B5-5BB9B0C77064}.ExportDebug|Any CPU.Build.0 = Debug|Any CPU
+		{D346296F-EA7C-40FA-88B5-5BB9B0C77064}.ExportRelease|Any CPU.ActiveCfg = Debug|Any CPU
+		{D346296F-EA7C-40FA-88B5-5BB9B0C77064}.ExportRelease|Any CPU.Build.0 = Debug|Any CPU
+	EndGlobalSection
+EndGlobal
