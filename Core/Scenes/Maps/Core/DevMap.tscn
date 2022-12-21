@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://dpu4d2oqejctu"]
+
+[ext_resource type="Texture2D" uid="uid://wyh568gtv3gg" path="res://Core/Assets/Textures/SizingIcon_512x.png" id="1_p4ebh"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n1f0h"]
+albedo_texture = ExtResource("1_p4ebh")
+uv1_scale = Vector3(25, 25, 25)
+
+[node name="DevMap" type="Node3D"]
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D"]
+size = Vector3(50, 0.25, 50)
+material = SubResource("StandardMaterial3D_n1f0h")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.816178, -0.490957, -0.304655, 0, -0.527267, 0.8497, -0.577801, -0.693506, -0.430344, 0, 10.2326, 0)

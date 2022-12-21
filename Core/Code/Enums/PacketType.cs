@@ -18,7 +18,7 @@ public enum PacketType : byte
 	DestroyEntity,
 
 	// Entity Updates
-	EntityMoveState,
+	EntityMoveDirection,
 	EntityRotate,
 	EntityTeleport,
 	EntityInteraction,

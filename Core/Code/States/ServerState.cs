@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 
 using FirstContact.Core.Code.Entity;
@@ -30,7 +31,7 @@ namespace FirstContact.Core.Code.States
             _netListener.PeerConnectedEvent += OnPeerConnected;
             _netListener.PeerDisconnectedEvent += OnPeerDisconnected;
             
-            GameManager.Registry.Packets.GetPacketCached( PacketType.AuthMe ).Event += OnAuthMePacket;
+            GameManager.Registry.Packets.GetPacketCached( PacketType.AuthMe ).PacketEvent += OnAuthMePacket;
         }
         protected override void OnDisable( )
         {
@@ -57,7 +58,8 @@ namespace FirstContact.Core.Code.States
             NetPeer playerPeer = GetPeerFromEntity( playerEntity );
             
             // Tell everyone except this client to spawn a new PlayerEntity with this clients NetId.
-            // This client needs to spawn a LocalPlayerEntity, not a PlayerEntity. So we have to send that seperately
+            // This client needs to spawn a LocalPlayerEntity, not a PlayerEntity. So we have to send that separately
+            Vector3 spawnPos = new Vector3( 0f, 10f, 0f );
             SendGlobalPacketReliable( new SpawnEntityPacket(  )
             {
                 EntityType = EntityType.Player,
@@ -69,6 +71,14 @@ namespace FirstContact.Core.Code.States
                 EntityType = EntityType.LocalPlayer,
                 NetId = playerEntity.NetId,
             }, playerPeer);
+            
+            SendGlobalPacketReliable( new EntityTeleportPacket(  )
+            {
+                NetId = playerEntity.NetId,
+                Position = spawnPos,
+                Time = DateTime.UtcNow,
+            });
+            playerEntity.ForceTeleportTo( spawnPos );
         }
         
         private void OnNetReceived( NetPeer peer, NetPacketReader reader, byte channel, DeliveryMethod deliveryMethod )
@@ -97,6 +107,7 @@ namespace FirstContact.Core.Code.States
         }
         private void OnPeerDisconnected( NetPeer peer, DisconnectInfo disconnectInfo )
         {
+            GD.Print( $"Player Disconnected." );
             IGameEntity netEnt = GetEntityFromPeer( peer );
             if ( netEnt == null )
                 return;

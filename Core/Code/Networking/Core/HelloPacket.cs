@@ -2,7 +2,7 @@ using LiteNetLib.Utils;
 
 namespace FirstContact.Core.Code.Networking.Core
 {
-    public class HelloPacket : SimpleGamePacket
+    public class HelloPacket : GamePacket
     {
         public override void Serialize( NetDataWriter writer )
         {

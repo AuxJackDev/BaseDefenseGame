@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3 uid="uid://dl3rq14xvulic"]
+
+[ext_resource type="PackedScene" uid="uid://dpu4d2oqejctu" path="res://Core/Scenes/Maps/Core/DevMap.tscn" id="1_bjx7w"]
+[ext_resource type="Script" path="res://Core/Code/States/ServerState.cs" id="1_e4c1b"]
+
+[node name="Server_Environment" type="Node3D"]
+
+[node name="GameState" type="Node3D" parent="."]
+script = ExtResource("1_e4c1b")
+
+[node name="DevMap" parent="." instance=ExtResource("1_bjx7w")]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.693402, 0.720551, 0, -0.720551, 0.693402, 0, 15.867, 29.547)
+
+[node name="UI" type="Control" parent="."]
+top_level = true
+z_as_relative = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="UI"]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "SERVER MODE"

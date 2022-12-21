@@ -2,7 +2,7 @@ using LiteNetLib.Utils;
 
 namespace FirstContact.Core.Code.Networking.Core
 {
-    public class AuthMePacket : SimpleGamePacket
+    public class AuthMePacket : GamePacket
     {
         public string Username { get; set; }
         public string Token { get; set; }

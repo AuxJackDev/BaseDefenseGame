@@ -6,7 +6,7 @@ using LiteNetLib.Utils;
 
 namespace FirstContact.Core.Code.Networking.Core.Entity
 {
-    public class SpawnEntityPacket : SimpleGamePacket
+    public class SpawnEntityPacket : GamePacket
     {
         public uint NetId { get; set; }
         public EntityType EntityType { get; set; }

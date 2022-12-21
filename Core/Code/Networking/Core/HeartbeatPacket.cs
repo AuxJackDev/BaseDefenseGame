@@ -4,7 +4,7 @@ using LiteNetLib.Utils;
 
 namespace FirstContact.Core.Code.Networking.Core
 {
-    public class HeartbeatPacket : SimpleGamePacket
+    public class HeartbeatPacket : GamePacket
     {
         public ushort Validator { get; set; }
         public DateTime Time { get; set; }

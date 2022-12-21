@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3 uid="uid://svpl5s3sane2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jd5yi"]
+bg_color = Color(1, 0.45098, 0.627451, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_tggmh"]
+font_size = 128
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Splash_Environment" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="Panel" type="Panel" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jd5yi")
+
+[node name="Label" type="Label" parent="Panel"]
+offset_right = 40.0
+offset_bottom = 26.0
+text = "TEST"
+label_settings = SubResource("LabelSettings_tggmh")

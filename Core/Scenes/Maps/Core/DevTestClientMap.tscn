@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://bebqrp2h0wpjr"]
+
+[ext_resource type="PackedScene" uid="uid://dpu4d2oqejctu" path="res://Core/Scenes/Maps/Core/DevMap.tscn" id="1_2fga5"]
+[ext_resource type="PackedScene" uid="uid://p4rqinar6po0" path="res://Core/Scenes/Entity/Core/LocalPlayerEntity.tscn" id="2_8engp"]
+
+[node name="TestClientMap" type="Node3D"]
+
+[node name="DevMap" parent="." instance=ExtResource("1_2fga5")]
+
+[node name="LocalPlayerEntity" parent="." instance=ExtResource("2_8engp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.00375, 0)

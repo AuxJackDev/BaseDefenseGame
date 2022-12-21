@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using FirstContact.Core.Code.Autoloads;
 using FirstContact.Core.Code.Common;
 using FirstContact.Core.Code.Entity;
+using FirstContact.Core.Code.Entity.Core;
 using FirstContact.Core.Code.Enums;
 using FirstContact.Core.Code.Networking;
 
@@ -21,6 +22,11 @@ namespace FirstContact.Core.Code.States
         {
             base.OnEnable( );
             GameManager = GetNode<GameManager>( "/root/GameManager" );
+
+            _netManager = new NetManager( _netListener )
+            {
+                IPv6Mode = IPv6Mode.Disabled,
+            };
         }
 
         protected override void OnDisable( )
@@ -31,6 +37,12 @@ namespace FirstContact.Core.Code.States
                 pair.Value.Free(  );
             }
             base.OnDisable( );
+        }
+
+        public override void _Process( double delta )
+        {
+            base._Process( delta );
+            _netManager.PollEvents(  );
         }
 
         protected NetDataWriter WritePacketSerial( GamePacket packet )
@@ -68,8 +80,9 @@ namespace FirstContact.Core.Code.States
 
             if ( spawnedNode == null )
                 throw new Exception( "Null spawnedNode!" );
-            if ( !( spawnedNode is IGameEntity gameEntity ) )
-                throw new Exception( "Spawned EntityType.{} doesnt inherit IGameEntity!" );
+            
+            if ( spawnedNode is not IGameEntity gameEntity )
+                throw new Exception( $"Spawned EntityType.{entityType.ToString()} doesnt inherit IGameEntity!" );
 
             gameEntity.NetId = spawnedNetId;
 

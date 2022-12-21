@@ -5,6 +5,9 @@ using FirstContact.Core.Code.Enums;
 using FirstContact.Core.Code.Exceptions;
 using FirstContact.Core.Code.Networking;
 using FirstContact.Core.Code.Networking.Core;
+using FirstContact.Core.Code.Networking.Core.Entity;
+
+using Godot;
 
 using LiteNetLib;
 
@@ -25,16 +28,23 @@ namespace FirstContact.Core.Code.States
             _netListener.PeerDisconnectedEvent += OnPeerDisconnect;
             _netListener.NetworkErrorEvent += OnNetError;
 
-            GameManager.Registry.Packets.GetPacketCached( PacketType.Hello ).Event += OnHelloPacket;
+            GameManager.Registry.Packets.GetPacketCached( PacketType.Hello ).PacketEvent += OnHelloPacket;
+            GameManager.Registry.Packets.GetPacketCached( PacketType.SpawnEntity ).PacketEvent += OnSpawnEntityPacket;
         }
-
         
+        private void OnSpawnEntityPacket( object source, GamePacketEventArgs e )
+        {
+            if ( e.Packet is not SpawnEntityPacket packet )
+                throw new PacketTypeException( );
+
+            SpawnEntity( packet.EntityType, packet.NetId );
+        }
         private void OnHelloPacket( object source, GamePacketEventArgs e )
         {
             if ( e.Packet is not HelloPacket packet )
                 throw new PacketTypeException( );
             
-            // When the server says its ready(HELLO), try to authroize
+            // When the server says its ready(HELLO), try to authorize
             // using credentials
             SendPacketReliable( new AuthMePacket(  )
             {
@@ -51,23 +61,20 @@ namespace FirstContact.Core.Code.States
         {
             _serverPeer = peer;
 
-            GameManager.DebugLog( "Connected to server." );
+            GD.Print( "Connected to server." );
         }
         private void OnPeerDisconnect( NetPeer peer, DisconnectInfo disconnectInfo )
         {
-            
+            GD.Print( "Lost connection to server." );
         }
         private void OnNetError( IPEndPoint endpoint, SocketError socketError )
         {
-            GameManager.DebugLog( $"SocketError.{socketError}" );
+            GD.Print( $"SocketError.{socketError}" );
         }
 
         public void SendPacketReliable( GamePacket packet )
         {
-            if ( _serverPeer == null )
-                return;
-            
-            _serverPeer.Send( WritePacketSerial( packet ), DeliveryMethod.ReliableUnordered );
+            _serverPeer?.Send( WritePacketSerial( packet ), DeliveryMethod.ReliableUnordered );
         }
 
         protected override void OnDisable( )

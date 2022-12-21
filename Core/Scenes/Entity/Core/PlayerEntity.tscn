@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://c2f7kusxd7ltc"]
+
+[ext_resource type="Script" path="res://Core/Code/Entity/Core/PlayerEntity.cs" id="1_viryt"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_tjqg1"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pi4gg"]
+
+[node name="PlayerEntity" type="CharacterBody3D"]
+script = ExtResource("1_viryt")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_tjqg1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_pi4gg")
