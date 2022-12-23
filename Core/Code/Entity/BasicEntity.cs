@@ -67,16 +67,6 @@ namespace FirstContact.Core.Code.Entity
                     _currentOnSyncCooldown = Stats.OnSyncCooldownSeconds;
                 }
             }
-            
-        }
-
-        public override void _PhysicsProcess(double delta)
-        {
-            Vector3 velocity = Velocity;
-            
-            // Add the gravity.
-            if (!IsOnFloor())
-                velocity.y -= _gravity * (float)delta;
 
 
             if ( State.HasFlag( EntityState.Jump ) && IsOnFloor(  ) )
@@ -89,6 +79,16 @@ namespace FirstContact.Core.Code.Entity
                 vel.y = Stats.JumpImpulse;
                 Velocity = vel;
             }
+            
+        }
+
+        public override void _PhysicsProcess(double delta)
+        {
+            Vector3 velocity = Velocity;
+            
+            // Add the gravity.
+            if (!IsOnFloor())
+                velocity.y -= _gravity * (float)delta;
 
             bool isSprinting = State.HasFlag( EntityState.Sprint );
 
@@ -105,7 +105,7 @@ namespace FirstContact.Core.Code.Entity
 
             direction = direction.Rotated( Vector3.Up, GlobalTransform.basis.GetEuler( ).y ).Normalized( );
 
-            float speed = Stats.BaseMovementSpeed * ( isSprinting ? Stats.SprintSpeedMultiplier : 0f );
+            float speed = Stats.BaseMovementSpeed * ( isSprinting ? Stats.SprintSpeedMultiplier : 1f );
             
             if (direction != Vector3.Zero)
             {

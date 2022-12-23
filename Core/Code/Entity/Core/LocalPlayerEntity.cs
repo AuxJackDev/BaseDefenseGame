@@ -13,12 +13,19 @@ namespace FirstContact.Core.Code.Entity.Core
             base._Ready( );
             NeckNode = GetNode<Node3D>( "Neck" );
             CameraNode = NeckNode.GetNode<Camera3D>( "Camera3D" );
+            
+            Input.MouseMode = Input.MouseModeEnum.Captured;
         }
 
         public override void _Process( double delta )
         {
             base._Process( delta );
 
+            if ( Input.IsActionJustPressed( "ui_cancel" ) )
+            {
+                Input.MouseMode = Input.MouseModeEnum.Visible;
+            }
+            
             MoveDirection &= ~EntityMoveDirection.Forward;
             MoveDirection &= ~EntityMoveDirection.Backward;
             MoveDirection &= ~EntityMoveDirection.Left;
@@ -36,9 +43,9 @@ namespace FirstContact.Core.Code.Entity.Core
             if ( GameManager.GameState is not ClientState clientState )
                 return;
             
-            if ( Input.IsActionJustPressed( "jump" ) && IsOnFloor(  ) )
+            if ( Input.IsActionJustPressed( "jump" ) )
             {
-                State &= EntityState.Jump;
+                State |= EntityState.Jump;
                 
                 clientState.SendPacketReliable( new EntityStatePacket(  )
                 {
@@ -48,7 +55,7 @@ namespace FirstContact.Core.Code.Entity.Core
             }
             if ( Input.IsActionJustPressed( "sprint" ) )
             {
-                State &= EntityState.Sprint;
+                State |= EntityState.Sprint;
                 
                 clientState.SendPacketReliable( new EntityStatePacket(  )
                 {
