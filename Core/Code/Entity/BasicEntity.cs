@@ -24,7 +24,7 @@ namespace FirstContact.Core.Code.Entity
 
             if ( GameManager.IsServer )
             {
-                Stats.OnSyncCooldownSeconds = 0.15f;
+                Stats.OnSyncCooldownSeconds = 5.0f;
             }
         }
         public override void _Ready( )
@@ -33,6 +33,22 @@ namespace FirstContact.Core.Code.Entity
             GameManager.Registry.Packets.GetPacketCached( PacketType.EntityMoveDirection ).PacketEvent += OnEntityMoveDirectionPacket;
             GameManager.Registry.Packets.GetPacketCached( PacketType.EntityTeleport ).PacketEvent += OnEntityTeleportPacket;
             GameManager.Registry.Packets.GetPacketCached( PacketType.EntityRotate ).PacketEvent += OnEntityRotatePacket;
+            if ( GameManager.IsServer )
+            {
+                GameManager.Registry.Packets.GetPacketCached( PacketType.EntityState ).PacketEvent += OnEntityState;
+            }
+        }
+        public override void _ExitTree( )
+        {
+            base._ExitTree( );
+            
+            GameManager.Registry.Packets.GetPacketCached( PacketType.EntityMoveDirection ).PacketEvent -= OnEntityMoveDirectionPacket;
+            GameManager.Registry.Packets.GetPacketCached( PacketType.EntityTeleport ).PacketEvent -= OnEntityTeleportPacket;
+            GameManager.Registry.Packets.GetPacketCached( PacketType.EntityRotate ).PacketEvent -= OnEntityRotatePacket;
+            if ( GameManager.IsServer )
+            {
+                GameManager.Registry.Packets.GetPacketCached( PacketType.EntityState ).PacketEvent -= OnEntityState;
+            }
         }
 
 
@@ -62,17 +78,22 @@ namespace FirstContact.Core.Code.Entity
             if (!IsOnFloor())
                 velocity.y -= _gravity * (float)delta;
 
-            // Handle Jump.
-            if (Input.IsActionJustPressed("jump") && IsOnFloor())
-                velocity.y = Stats.JumpImpulse;
 
-            // Get the input direction and handle the movement/deceleration.
-            // As good practice, you should replace UI actions with custom gameplay actions.
-            //Vector2 inputDir = Input.GetVector("move_left", "move_right", "move_forward", "move_backward");
-            //Vector3 direction = (Transform.basis * new Vector3(inputDir.x, 0, inputDir.y)).Normalized();
+            if ( State.HasFlag( EntityState.Jump ) && IsOnFloor(  ) )
+            {
+                // Remove the jump state from the state var
+                State &= ~EntityState.Jump;
+                
+                // Apply the physics to jump
+                Vector3 vel = Velocity;
+                vel.y = Stats.JumpImpulse;
+                Velocity = vel;
+            }
+
+            bool isSprinting = State.HasFlag( EntityState.Sprint );
 
             Vector3 direction = Vector3.Zero;
-
+            // Changes direction based on the MoveDirection flags that are set
             if ( MoveDirection.HasFlag( EntityMoveDirection.Forward ) )
                 direction -= new Vector3( 0, 0, 1 );
             else if ( MoveDirection.HasFlag( EntityMoveDirection.Backward ) )
@@ -83,16 +104,18 @@ namespace FirstContact.Core.Code.Entity
                 direction += new Vector3( 1, 0, 0 );
 
             direction = direction.Rotated( Vector3.Up, GlobalTransform.basis.GetEuler( ).y ).Normalized( );
+
+            float speed = Stats.BaseMovementSpeed * ( isSprinting ? Stats.SprintSpeedMultiplier : 0f );
             
             if (direction != Vector3.Zero)
             {
-                velocity.x = direction.x * Stats.BaseMovementSpeed;
-                velocity.z = direction.z * Stats.BaseMovementSpeed;
+                velocity.x = direction.x * speed;
+                velocity.z = direction.z * speed;
             }
             else
             {
-                velocity.x = Mathf.MoveToward(Velocity.x, 0, Stats.BaseMovementSpeed);
-                velocity.z = Mathf.MoveToward(Velocity.z, 0, Stats.BaseMovementSpeed);
+                velocity.x = Mathf.MoveToward(Velocity.x, 0, speed);
+                velocity.z = Mathf.MoveToward(Velocity.z, 0, speed);
             }
 
             Velocity = velocity;
@@ -109,6 +132,7 @@ namespace FirstContact.Core.Code.Entity
                 {
                     NetId = NetId,
                     Position = GlobalPosition,
+                    Velocity = Velocity,
                     Time = DateTime.UtcNow,
                 });
             }
@@ -141,6 +165,19 @@ namespace FirstContact.Core.Code.Entity
             GlobalTransform = bufferTransform;
         }
         
+        private void OnEntityState( object source, GamePacketEventArgs e )
+        {
+            if ( e.Packet is not EntityStatePacket packet )
+                throw new PacketTypeException( );
+
+            if ( GameManager.IsServer )
+            {
+                if ( e.SourceNetId != NetId || packet.NetId != NetId )
+                    return;
+
+                State = packet.State;
+            }
+        }
         private void OnEntityRotatePacket( object source, GamePacketEventArgs e )
         {
             if ( e.Packet is not EntityRotatePacket packet )
@@ -163,8 +200,13 @@ namespace FirstContact.Core.Code.Entity
             {
                 if ( e.SourceNetId != 0 || packet.NetId != NetId )
                     return;
-
+                if ( _lastTeleportUpdateTime > packet.Time )
+                    return;
+                
                 ForceTeleportTo( packet.Position );
+                Velocity = packet.Velocity;
+
+                _lastTeleportUpdateTime = packet.Time;
             }
         }
         private void OnEntityMoveDirectionPacket( object source, GamePacketEventArgs e )
@@ -195,10 +237,12 @@ namespace FirstContact.Core.Code.Entity
         }
 
         public EntityMoveDirection MoveDirection { get; set; } = EntityMoveDirection.None;
+        public EntityState State { get; set; } = EntityState.None;
         public EntityStats Stats { get; protected set; }
         public uint NetId { get; set; }
 
         private DateTime _lastUpdateMoveDirectionTime = DateTime.UtcNow;
+        private DateTime _lastTeleportUpdateTime = DateTime.UtcNow;
         private float _currentOnSyncCooldown = 1f;        
         public GameManager GameManager { get; protected set; }
     }

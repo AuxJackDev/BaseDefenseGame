@@ -26,6 +26,7 @@ namespace FirstContact.Core.Code.Autoloads
             Registry.Packets.Register<EntityMoveDirectionPacket>( PacketType.EntityMoveDirection );
             Registry.Packets.Register<EntityTeleportPacket>( PacketType.EntityTeleport );
             Registry.Packets.Register<EntityRotatePacket>( PacketType.EntityRotate );
+            Registry.Packets.Register<EntityStatePacket>( PacketType.EntityState );
             
             
             // ---- ENTITIES ----

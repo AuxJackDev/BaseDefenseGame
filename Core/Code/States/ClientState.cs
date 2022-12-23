@@ -15,7 +15,6 @@ namespace FirstContact.Core.Code.States
 {
     public partial class ClientState : GameState
     {
-        
         protected override void OnEnable( )
         {
             base.OnEnable( );

@@ -10,8 +10,6 @@ public enum PacketType : byte
 	AuthMe,
 	Heartbeat,
 	SetupClient,
-	KickPlayer,
-	Notification,
 
 	// Entity Management
 	SpawnEntity,
@@ -19,10 +17,9 @@ public enum PacketType : byte
 
 	// Entity Updates
 	EntityMoveDirection,
+	EntityState,
 	EntityRotate,
 	EntityTeleport,
-	EntityInteraction,
-	EntitySetStat,
 
 	// Structures
 

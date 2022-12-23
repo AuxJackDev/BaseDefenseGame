@@ -1,4 +1,6 @@
 ﻿using FirstContact.Core.Code.Enums.EntityStatus;
+using FirstContact.Core.Code.Networking.Core.Entity;
+using FirstContact.Core.Code.States;
 
 using Godot;
 
@@ -30,6 +32,39 @@ namespace FirstContact.Core.Code.Entity.Core
                 MoveDirection |= EntityMoveDirection.Left;
             if ( Input.IsActionPressed( "move_right" ) )
                 MoveDirection |= EntityMoveDirection.Right;
+
+            if ( GameManager.GameState is not ClientState clientState )
+                return;
+            
+            if ( Input.IsActionJustPressed( "jump" ) && IsOnFloor(  ) )
+            {
+                State &= EntityState.Jump;
+                
+                clientState.SendPacketReliable( new EntityStatePacket(  )
+                {
+                    NetId = NetId,
+                    State = State,
+                });
+            }
+            if ( Input.IsActionJustPressed( "sprint" ) )
+            {
+                State &= EntityState.Sprint;
+                
+                clientState.SendPacketReliable( new EntityStatePacket(  )
+                {
+                    NetId = NetId,
+                    State = State,
+                });
+            }
+            else if ( Input.IsActionJustReleased( "sprint" ) )
+            {
+                State &= ~EntityState.Sprint;
+                clientState.SendPacketReliable( new EntityStatePacket(  )
+                {
+                    NetId = NetId,
+                    State = State,
+                });
+            }
         }
 
         public override void OnSync( )
