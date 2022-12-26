@@ -13,6 +13,7 @@ config_version=5
 config/name="RegionDefender"
 run/main_scene="res://Core/Scenes/Splash_Environment.tscn"
 config/features=PackedStringArray("4.0", "Forward Plus")
+boot_splash/image="res://game_icon.png"
 boot_splash/bg_color=Color(0, 0, 0, 1)
 config/icon="res://icon.svg"
 

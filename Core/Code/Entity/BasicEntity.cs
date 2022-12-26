@@ -1,6 +1,7 @@
 ﻿using System;
 
 using FirstContact.Core.Code.Autoloads;
+using FirstContact.Core.Code.Entity.Core;
 using FirstContact.Core.Code.Enums;
 using FirstContact.Core.Code.Enums.EntityStatus;
 using FirstContact.Core.Code.Exceptions;
@@ -9,6 +10,8 @@ using FirstContact.Core.Code.Networking.Core.Entity;
 using FirstContact.Core.Code.States;
 
 using Godot;
+
+using LiteNetLib;
 
 namespace FirstContact.Core.Code.Entity
 {
@@ -24,7 +27,7 @@ namespace FirstContact.Core.Code.Entity
 
             if ( GameManager.IsServer )
             {
-                Stats.OnSyncCooldownSeconds = 5.0f;
+                Stats.OnSyncCooldownSeconds = 0.1f;
             }
         }
         public override void _Ready( )
@@ -127,6 +130,21 @@ namespace FirstContact.Core.Code.Entity
             if ( GameManager.IsServer )
             {
                 ServerState serverState = (ServerState)GameManager.GameState;
+
+                NetPeer toSkip = null;
+                PlayerEntity foundPlayer = null;
+                if ( this is PlayerEntity playerEntity )
+                {
+                    foundPlayer = playerEntity;
+                    if ( ( DateTime.UtcNow - _lastOverrideClientTeleportTime ).TotalSeconds < 5f )
+                    {
+                        toSkip = serverState.GetPeerFromEntity( playerEntity );
+                    }
+                    else
+                    {
+                        _lastOverrideClientTeleportTime = DateTime.UtcNow;
+                    }
+                }
                 
                 serverState.SendGlobalPacketReliable( new EntityTeleportPacket(  )
                 {
@@ -134,7 +152,13 @@ namespace FirstContact.Core.Code.Entity
                     Position = GlobalPosition,
                     Velocity = Velocity,
                     Time = DateTime.UtcNow,
-                });
+                }, toSkip);
+                serverState.SendGlobalPacketReliable( new EntityRotatePacket(  )
+                {
+                    NetId = NetId,
+                    Rotation = GlobalRotation,
+                    Time = DateTime.UtcNow,
+                }, serverState.GetPeerFromEntity( foundPlayer ));
             }
             else
             {
@@ -144,7 +168,7 @@ namespace FirstContact.Core.Code.Entity
                 clientState.SendPacketReliable( new EntityRotatePacket(  )
                 {
                     NetId = NetId,
-                    Rotation = GlobalTransform.basis.GetEuler( EulerOrder.Xyz ),
+                    Rotation = GlobalRotation,
                     Time = DateTime.UtcNow,
                 });
                 
@@ -186,6 +210,13 @@ namespace FirstContact.Core.Code.Entity
             if ( GameManager.IsServer )
             {
                 if ( e.SourceNetId != NetId || packet.NetId != NetId )
+                    return;
+
+                GlobalRotation = packet.Rotation;
+            }
+            else
+            {
+                if ( e.SourceNetId != 0 || packet.NetId != NetId )
                     return;
 
                 GlobalRotation = packet.Rotation;
@@ -243,7 +274,10 @@ namespace FirstContact.Core.Code.Entity
 
         private DateTime _lastUpdateMoveDirectionTime = DateTime.UtcNow;
         private DateTime _lastTeleportUpdateTime = DateTime.UtcNow;
-        private float _currentOnSyncCooldown = 1f;        
+
+        private DateTime _lastOverrideClientTeleportTime = DateTime.UtcNow;
+        
+        private float _currentOnSyncCooldown = 1f;
         public GameManager GameManager { get; protected set; }
     }
 }

@@ -57,3 +57,16 @@ shadow_enabled = true
 [node name="DirectionalLight3D_Sub" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.809017, -0.509037, 0.293893, 0.477253, 0.277014, -0.833962, 0.343105, 0.814951, 0.467048, 0, 10.2326, 0)
 light_energy = 0.2
+
+[node name="FYLabel" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.01, 0)
+
+[node name="FYBody" type="Label3D" parent="FYLabel"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0)
+text = "DEV
+BUILD
+----------------
+Decemeber
+2022
+"
+font_size = 256

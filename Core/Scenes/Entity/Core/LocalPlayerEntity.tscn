@@ -9,6 +9,8 @@
 [node name="LocalPlayerEntity" type="CharacterBody3D"]
 script = ExtResource("1_2c8k5")
 
+[node name="MenuSocket" type="Node3D" parent="."]
+
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 mesh = SubResource("CapsuleMesh_0l3if")
 

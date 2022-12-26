@@ -19,7 +19,7 @@ namespace FirstContact.Core.Code.States
         {
             base.OnEnable( );
             _netManager.Start( );
-            _netManager.Connect( "127.0.0.1", 5223, NetworkKey );
+            _netManager.Connect( "venomcode.dev", 5223, NetworkKey );
             
             //_netListener.EVENT
             _netListener.NetworkReceiveEvent += OnNetReceived;

@@ -1,16 +1,40 @@
-[gd_scene load_steps=4 format=3 uid="uid://c2f7kusxd7ltc"]
+[gd_scene load_steps=7 format=3 uid="uid://c2f7kusxd7ltc"]
 
 [ext_resource type="Script" path="res://Core/Code/Entity/Core/PlayerEntity.cs" id="1_viryt"]
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_tjqg1"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o6vp6"]
+albedo_color = Color(0.784314, 0.388235, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xhpyj"]
+material = SubResource("StandardMaterial3D_o6vp6")
+size = Vector3(1, 2, 1)
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pi4gg"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_byofl"]
+albedo_color = Color(0.717647, 0, 0.403922, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_t5f85"]
+material = SubResource("StandardMaterial3D_byofl")
+size = Vector3(0.25, 0.25, 0.1)
 
 [node name="PlayerEntity" type="CharacterBody3D"]
 script = ExtResource("1_viryt")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-mesh = SubResource("CapsuleMesh_tjqg1")
+mesh = SubResource("BoxMesh_xhpyj")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("CapsuleShape3D_pi4gg")
+
+[node name="LeftEye" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.252299, 0.784854, -0.538853)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LeftEye"]
+mesh = SubResource("BoxMesh_t5f85")
+
+[node name="RightEye" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.241577, 0.784854, -0.538853)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RightEye"]
+mesh = SubResource("BoxMesh_t5f85")

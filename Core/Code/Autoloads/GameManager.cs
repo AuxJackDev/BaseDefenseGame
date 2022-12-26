@@ -1,4 +1,7 @@
-﻿using FirstContact.Core.Code.Common;
+﻿using System.IO;
+
+using FirstContact.Core.Code.Common;
+using FirstContact.Core.Code.Data;
 using FirstContact.Core.Code.Entity.Core;
 using FirstContact.Core.Code.Enums;
 using FirstContact.Core.Code.Networking.Core;
@@ -8,10 +11,14 @@ using FirstContact.Core.Code.States;
 
 using Godot;
 
+using Newtonsoft.Json;
+
 namespace FirstContact.Core.Code.Autoloads
 {
     public partial class GameManager : NodeLoadable
     {
+        private const string ConfigFileName = "UserConfig.json";
+        
         private void RegisterDefaults( )
         {
             // ---- PACKETS ----
@@ -47,6 +54,9 @@ namespace FirstContact.Core.Code.Autoloads
                 IsServer = true;
             }
             RegisterDefaults(  );
+
+            LoadConfigData( );
+            SaveConfigData( UserConfig );
             
             Viewport root = GetTree( ).Root;
             _currentSceneRoot = root.GetChild( root.GetChildCount( ) - 1 );
@@ -65,6 +75,28 @@ namespace FirstContact.Core.Code.Autoloads
                 GotoScene( ClientEnvScenePath, true );
             }
             
+        }
+        public void SaveConfigData( UserConfigData config )
+        {
+            using StreamWriter sw = new StreamWriter( $"./{ConfigFileName}" );
+            using JsonTextWriter tw = new JsonTextWriter( sw );
+            tw.Formatting = Formatting.Indented;
+            _jsonSerializer.Serialize( tw, config );
+            tw.Flush(  );
+            
+            UserConfig = config;
+        }
+        /// <summary>
+        /// Loads config data if it can (exists and is valid data) into UserConfig value
+        /// </summary>
+        private void LoadConfigData( )
+        {
+            if ( File.Exists( $"./{ConfigFileName}" ) )
+            {
+                using StreamReader sr = new StreamReader( $"./{ConfigFileName}" );
+                using JsonTextReader tr = new JsonTextReader( sr );
+                UserConfig = _jsonSerializer.Deserialize<UserConfigData>( tr ) ?? new UserConfigData( );
+            }
         }
         protected override void OnDisable( )
         {
@@ -99,11 +131,6 @@ namespace FirstContact.Core.Code.Autoloads
             }
         }
 
-        public void DebugLog( string msg )
-        {
-            
-        }
-
         /// <summary>
         /// Generates a random NetId with 0 reserved as null, and 1 reserved as server
         /// </summary>
@@ -114,12 +141,15 @@ namespace FirstContact.Core.Code.Autoloads
         }
 
         private Node _currentSceneRoot;
+        private JsonSerializer _jsonSerializer = new JsonSerializer( );
         
         public Registry Registry { get; } = new Registry( );
 
         public bool IsServer { get; protected set; } = false;
         
         public GameState GameState { get; protected set; }
+
+        public UserConfigData UserConfig { get; protected set; } = new UserConfigData( );
 
         readonly private string ServerEnvScenePath = "res://Core/Scenes/Server_Environment.tscn";
         readonly private string ClientEnvScenePath = "res://Core/Scenes/Client_Environment.scn";

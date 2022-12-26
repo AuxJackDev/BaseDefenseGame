@@ -13,6 +13,7 @@ namespace FirstContact.Core.Code.Entity.Core
             base._Ready( );
             NeckNode = GetNode<Node3D>( "Neck" );
             CameraNode = NeckNode.GetNode<Camera3D>( "Camera3D" );
+            MenuSocketNode = GetNode<Node3D>( "MenuSocket" );
             
             Input.MouseMode = Input.MouseModeEnum.Captured;
         }
@@ -23,24 +24,44 @@ namespace FirstContact.Core.Code.Entity.Core
 
             if ( Input.IsActionJustPressed( "ui_cancel" ) )
             {
-                Input.MouseMode = Input.MouseModeEnum.Visible;
+                IsPaused = !IsPaused;
+                if ( IsPaused )
+                {
+                    Input.MouseMode = Input.MouseModeEnum.Visible;
+                    
+                    PackedScene menuScene = ResourceLoader.Load<PackedScene>( PauseMenuMainPath );
+                    currentMenuRootNode = menuScene.Instantiate<Control>( );
+                    MenuSocketNode.AddChild( currentMenuRootNode );
+                }
+                else
+                {
+                    Input.MouseMode = Input.MouseModeEnum.Captured;
+                    if ( currentMenuRootNode != null )
+                    {
+                        MenuSocketNode.RemoveChild( currentMenuRootNode );
+                        currentMenuRootNode.QueueFree(  );
+                    }
+                }
             }
             
             MoveDirection &= ~EntityMoveDirection.Forward;
             MoveDirection &= ~EntityMoveDirection.Backward;
             MoveDirection &= ~EntityMoveDirection.Left;
             MoveDirection &= ~EntityMoveDirection.Right;
-            
-            if ( Input.IsActionPressed( "move_forward" ) )
-                MoveDirection |= EntityMoveDirection.Forward;
-            if ( Input.IsActionPressed( "move_backward" ) )
-                MoveDirection |= EntityMoveDirection.Backward;
-            if ( Input.IsActionPressed( "move_left" ) )
-                MoveDirection |= EntityMoveDirection.Left;
-            if ( Input.IsActionPressed( "move_right" ) )
-                MoveDirection |= EntityMoveDirection.Right;
 
-            if ( GameManager.GameState is not ClientState clientState )
+            if ( !IsPaused )
+            {
+                if ( Input.IsActionPressed( "move_forward" ) )
+                    MoveDirection |= EntityMoveDirection.Forward;
+                if ( Input.IsActionPressed( "move_backward" ) )
+                    MoveDirection |= EntityMoveDirection.Backward;
+                if ( Input.IsActionPressed( "move_left" ) )
+                    MoveDirection |= EntityMoveDirection.Left;
+                if ( Input.IsActionPressed( "move_right" ) )
+                    MoveDirection |= EntityMoveDirection.Right;
+            }
+
+            if ( GameManager.GameState is not ClientState clientState || IsPaused )
                 return;
             
             if ( Input.IsActionJustPressed( "jump" ) )
@@ -83,8 +104,13 @@ namespace FirstContact.Core.Code.Entity.Core
         {
             if ( @event is InputEventMouseMotion eventMouseMotion )
             {
-                RotateY( -eventMouseMotion.Relative.x * 0.01f );
-                CameraNode.RotateX( -eventMouseMotion.Relative.y * 0.01f );
+                if ( IsPaused )
+                    return;
+
+                float sensMultiplier = GameManager.UserConfig.MouseSensitivity;
+                
+                RotateY( -eventMouseMotion.Relative.x * 0.01f * sensMultiplier );
+                CameraNode.RotateX( -eventMouseMotion.Relative.y * 0.01f * sensMultiplier );
                 
                 Vector3 rot = CameraNode.Rotation;
                 rot.x = Mathf.Clamp( CameraNode.Rotation.x, Mathf.DegToRad( -90 ), Mathf.DegToRad( 90 ) );
@@ -94,5 +120,13 @@ namespace FirstContact.Core.Code.Entity.Core
 
         public Node3D NeckNode { get; set; }
         public Camera3D CameraNode { get; set; }
+
+        public bool IsPaused { get; protected set; } = false;
+
+        public Node3D MenuSocketNode { get; protected set; }
+
+        private Control currentMenuRootNode = null;
+        
+        private const string PauseMenuMainPath = "res://Core/Scenes/UI/PauseMenuMain.tscn";
     }
 }

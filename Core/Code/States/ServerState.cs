@@ -71,12 +71,20 @@ namespace FirstContact.Core.Code.States
                 EntityType = EntityType.LocalPlayer,
                 NetId = playerEntity.NetId,
             }, playerPeer);
+            foreach (KeyValuePair<uint,PlayerEntity> pair in _playerEntities)
+            {
+                SendPacketReliable( new SpawnEntityPacket(  )
+                {
+                    EntityType = EntityType.Player,
+                    NetId = pair.Key,
+                }, playerPeer);
+            }
             
             SendGlobalPacketReliable( new EntityTeleportPacket(  )
             {
                 NetId = playerEntity.NetId,
                 Position = spawnPos,
-                Time = DateTime.UtcNow,
+                Time = DateTime.UtcNow.AddSeconds( 2 ),
             });
             playerEntity.ForceTeleportTo( spawnPos );
         }
@@ -135,10 +143,16 @@ namespace FirstContact.Core.Code.States
         }
         public NetPeer GetPeerFromEntity( IGameEntity gameEntity )
         {
+            if ( gameEntity == null )
+                return null;
+            
             return _playerPeers.First( x => x.Value == gameEntity.NetId ).Key;
         }
         public NetPeer GetPeerFromNetId( uint netId )
         {
+            if ( netId == 0 )
+                return null;
+
             return _playerPeers.First( x => x.Value == netId ).Key;
         }
         public uint GetNetIdFromPeer( NetPeer peer )
