@@ -1,19 +1,24 @@
 ﻿using System;
 
-using FirstContact.Core.Code.Autoloads;
-using FirstContact.Core.Code.Entity.Core;
-using FirstContact.Core.Code.Enums;
-using FirstContact.Core.Code.Enums.EntityStatus;
-using FirstContact.Core.Code.Exceptions;
-using FirstContact.Core.Code.Networking;
-using FirstContact.Core.Code.Networking.Core.Entity;
-using FirstContact.Core.Code.States;
+using RegionDefender.Core.Code.Autoloads;
+using RegionDefender.Core.Code.Entity;
+using RegionDefender.Core.Code.Entity.Core;
+using RegionDefender.Core.Code.Enums;
+using RegionDefender.Core.Code.Enums.EntityStatus;
+using RegionDefender.Core.Code.Exceptions;
+using RegionDefender.Core.Code.Networking;
+using RegionDefender.Core.Code.Networking.Core.Entity;
+using RegionDefender.Core.Code.States;
 
 using Godot;
 
 using LiteNetLib;
 
-namespace FirstContact.Core.Code.Entity
+using ClientState = RegionDefender.Core.Code.States.ClientState;
+using GameManager = RegionDefender.Core.Code.Autoloads.GameManager;
+using ServerState = RegionDefender.Core.Code.States.ServerState;
+
+namespace RegionDefender.Core.Code.Entity
 {
     public partial class BasicEntity : CharacterBody3D, IGameEntity
     {

@@ -1,6 +1,6 @@
 ﻿Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 2012
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "First Contact", "First Contact.csproj", "{87F340D7-89F6-4034-80D3-A6B662B06E24}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Region Defender", "Region Defender.csproj", "{87F340D7-89F6-4034-80D3-A6B662B06E24}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LiteNetLib", "..\LiteNetLib-master\LiteNetLib\LiteNetLib.csproj", "{4B601CEA-D4E3-4684-A86E-C0209D619AB0}"
 EndProject

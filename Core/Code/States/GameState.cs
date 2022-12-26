@@ -1,19 +1,19 @@
 ﻿using System;
 using System.Collections.Generic;
 
-using FirstContact.Core.Code.Autoloads;
-using FirstContact.Core.Code.Common;
-using FirstContact.Core.Code.Entity;
-using FirstContact.Core.Code.Entity.Core;
-using FirstContact.Core.Code.Enums;
-using FirstContact.Core.Code.Networking;
+using RegionDefender.Core.Code.Common;
+using RegionDefender.Core.Code.Entity;
+using RegionDefender.Core.Code.Enums;
+using RegionDefender.Core.Code.Networking;
 
 using Godot;
 
 using LiteNetLib;
 using LiteNetLib.Utils;
 
-namespace FirstContact.Core.Code.States
+using GameManager = RegionDefender.Core.Code.Autoloads.GameManager;
+
+namespace RegionDefender.Core.Code.States
 {
     public abstract partial class GameState : NodeLoadable
     {

@@ -4,7 +4,7 @@ using Godot;
 
 using LiteNetLib.Utils;
 
-namespace FirstContact.Core.Code.Networking.Core.Entity
+namespace RegionDefender.Core.Code.Networking.Core.Entity
 {
     public class EntityTeleportPacket : GamePacket
     {

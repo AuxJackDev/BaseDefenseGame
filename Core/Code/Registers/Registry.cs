@@ -1,4 +1,6 @@
-﻿namespace FirstContact.Core.Code.Registers
+﻿using RegionDefender.Core.Code.Registers;
+
+namespace RegionDefender.Core.Code.Registers
 {
     public class Registry
     {

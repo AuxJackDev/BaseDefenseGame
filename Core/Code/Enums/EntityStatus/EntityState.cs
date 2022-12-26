@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace FirstContact.Core.Code.Enums.EntityStatus
+namespace RegionDefender.Core.Code.Enums.EntityStatus
 {
     [Flags]
     public enum EntityState : byte

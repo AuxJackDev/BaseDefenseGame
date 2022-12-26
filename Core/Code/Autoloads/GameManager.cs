@@ -1,19 +1,22 @@
 ﻿using System.IO;
 
-using FirstContact.Core.Code.Common;
-using FirstContact.Core.Code.Data;
-using FirstContact.Core.Code.Entity.Core;
-using FirstContact.Core.Code.Enums;
-using FirstContact.Core.Code.Networking.Core;
-using FirstContact.Core.Code.Networking.Core.Entity;
-using FirstContact.Core.Code.Registers;
-using FirstContact.Core.Code.States;
+using RegionDefender.Core.Code.Common;
+using RegionDefender.Core.Code.Data;
+using RegionDefender.Core.Code.Entity.Core;
+using RegionDefender.Core.Code.Enums;
+using RegionDefender.Core.Code.Networking.Core;
+using RegionDefender.Core.Code.Networking.Core.Entity;
+using RegionDefender.Core.Code.Registers;
+using RegionDefender.Core.Code.States;
 
 using Godot;
 
 using Newtonsoft.Json;
 
-namespace FirstContact.Core.Code.Autoloads
+using GameState = RegionDefender.Core.Code.States.GameState;
+using LocalPlayerEntity = RegionDefender.Core.Code.Entity.Core.LocalPlayerEntity;
+
+namespace RegionDefender.Core.Code.Autoloads
 {
     public partial class GameManager : NodeLoadable
     {
@@ -26,6 +29,7 @@ namespace FirstContact.Core.Code.Autoloads
             Registry.Packets.Register<AuthMePacket>( PacketType.AuthMe );
             Registry.Packets.Register<HeartbeatPacket>( PacketType.Heartbeat );
             Registry.Packets.Register<SetupClientPacket>( PacketType.SetupClient );
+            Registry.Packets.Register<DisconnectPacket>( PacketType.Disconnect );
             
             // Entity Related Packets
             Registry.Packets.Register<SpawnEntityPacket>( PacketType.SpawnEntity );

@@ -1,6 +1,6 @@
-using FirstContact.Core.Code.Common;
+using RegionDefender.Core.Code.Common;
 
-namespace FirstContact.Core.Code.Entity
+namespace RegionDefender.Core.Code.Entity
 {
     public interface IGameEntity : INetObject
     {

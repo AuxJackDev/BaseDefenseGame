@@ -1,10 +1,10 @@
 using System;
 
-using FirstContact.Core.Code.Networking.Core;
+using RegionDefender.Core.Code.Networking.Core;
 
 using LiteNetLib.Utils;
 
-namespace FirstContact.Core.Code.Networking;
+namespace RegionDefender.Core.Code.Networking;
 
 public partial class GamePacket
 {

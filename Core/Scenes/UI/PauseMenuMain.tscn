@@ -71,4 +71,21 @@ step = 10.0
 value = 50.0
 scrollable = false
 
+[node name="Button" type="Button" parent="BackgroundPanel"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = -57.0
+offset_right = -21.0
+offset_bottom = -13.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "QUIT GAME"
+
 [connection signal="value_changed" from="BackgroundPanel/MouseSensLabel/HSlider" to="." method="OnMouseSenseSliderChanged"]
+[connection signal="pressed" from="BackgroundPanel/Button" to="." method="OnQuitButtonPressed"]

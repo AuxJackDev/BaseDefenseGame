@@ -1,8 +1,8 @@
 using Godot;
 
-namespace FirstContact.Core.Code.Entity.Core
+namespace RegionDefender.Core.Code.Entity.Core
 {
-    public partial class PlayerEntity : BasicEntity
+    public partial class PlayerEntity : RegionDefender.Core.Code.Entity.BasicEntity
     {
         
     }

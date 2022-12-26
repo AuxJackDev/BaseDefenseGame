@@ -1,10 +1,13 @@
-﻿using FirstContact.Core.Code.Enums.EntityStatus;
-using FirstContact.Core.Code.Networking.Core.Entity;
-using FirstContact.Core.Code.States;
+﻿using RegionDefender.Core.Code.Entity.Core;
+using RegionDefender.Core.Code.Enums.EntityStatus;
+using RegionDefender.Core.Code.Networking.Core.Entity;
+using RegionDefender.Core.Code.States;
 
 using Godot;
 
-namespace FirstContact.Core.Code.Entity.Core
+using ClientState = RegionDefender.Core.Code.States.ClientState;
+
+namespace RegionDefender.Core.Code.Entity.Core
 {
     public partial class LocalPlayerEntity : PlayerEntity
     {

@@ -1,6 +1,6 @@
 using Godot;
 
-namespace FirstContact.Core.Code.Entity
+namespace RegionDefender.Core.Code.Entity
 {
     public class EntityStats
     {

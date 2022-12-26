@@ -1,6 +1,6 @@
 using System;
 
-namespace FirstContact.Core.Code.Networking
+namespace RegionDefender.Core.Code.Networking
 {
     public class GamePacketEventArgs : EventArgs
     {

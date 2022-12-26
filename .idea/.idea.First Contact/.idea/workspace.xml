@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="90225ded-cdff-4ba2-ba33-c94e9a902f59" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/Core/Code/Networking/Core/DisconnectPacket.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.First Contact/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.First Contact/.idea/.name" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.First Contact/.idea/discord.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.First Contact/.idea/encodings.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.First Contact/.idea/indexLayout.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.First Contact/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Core/Code/Autoloads/GameManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Core/Code/Autoloads/GameManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Core/Code/Common/INetObject.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Core/Code/Common/INetObject.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Core/Code/Common/NodeLoadable.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Core/Code/Common/NodeLoadable.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Core/Code/Data/UserConfigData.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Core/Code/Data/UserConfigData.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Core/Code/Entity/BasicEntity.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Core/Code/Entity/BasicEntity.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Core/Code/Entity/Core/LocalPlayerEntity.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Core/Code/Entity/Core/LocalPlayerEntity.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Core/Code/Entity/Core/PlayerEntity.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Core/Code/Entity/Core/PlayerEntity.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Core/Code/Entity/EntityStats.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Core/Code/Entity/EntityStats.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Core/Code/Entity/IGameEntity.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Core/Code/Entity/IGameEntity.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Core/Code/Enums/EntityStatus/EntityMoveDirection.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Core/Code/Enums/EntityStatus/EntityMoveDirection.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Core/Code/Enums/EntityStatus/EntityState.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Core/Code/Enums/EntityStatus/EntityState.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Core/Code/Enums/EntityType.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Core/Code/Enums/EntityType.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Core/Code/Enums/PacketType.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Core/Code/Enums/PacketType.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Core/Code/Exceptions/PacketTypeException.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Core/Code/Exceptions/PacketTypeException.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Core/Code/Networking/Core/AuthMePacket.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Core/Code/Networking/Core/AuthMePacket.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Core/Code/Networking/Core/Entity/DestroyEntityPacket.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Core/Code/Networking/Core/Entity/DestroyEntityPacket.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Core/Code/Networking/Core/Entity/EntityMoveDirectionPacket.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Core/Code/Networking/Core/Entity/EntityMoveDirectionPacket.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Core/Code/Networking/Core/Entity/EntityRotatePacket.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Core/Code/Networking/Core/Entity/EntityRotatePacket.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Core/Code/Networking/Core/Entity/EntityStatePacket.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Core/Code/Networking/Core/Entity/EntityStatePacket.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Core/Code/Networking/Core/Entity/EntityTeleportPacket.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Core/Code/Networking/Core/Entity/EntityTeleportPacket.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Core/Code/Networking/Core/Entity/SpawnEntityPacket.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Core/Code/Networking/Core/Entity/SpawnEntityPacket.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Core/Code/Networking/Core/HeartbeatPacket.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Core/Code/Networking/Core/HeartbeatPacket.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Core/Code/Networking/Core/HelloPacket.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Core/Code/Networking/Core/HelloPacket.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Core/Code/Networking/Core/SetupClientPacket.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Core/Code/Networking/Core/SetupClientPacket.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Core/Code/Networking/GamePacket.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Core/Code/Networking/GamePacket.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Core/Code/Networking/GamePacketEventArgs.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Core/Code/Networking/GamePacketEventArgs.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Core/Code/Registers/EntityRegistry.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Core/Code/Registers/EntityRegistry.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Core/Code/Registers/PacketRegistry.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Core/Code/Registers/PacketRegistry.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Core/Code/Registers/Registry.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Core/Code/Registers/Registry.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Core/Code/Registers/SceneRegistry.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Core/Code/Registers/SceneRegistry.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Core/Code/States/ClientState.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Core/Code/States/ClientState.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Core/Code/States/GameState.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Core/Code/States/GameState.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Core/Code/States/ServerState.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Core/Code/States/ServerState.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Core/Code/UIControllers/PauseMenuMainController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Core/Code/UIControllers/PauseMenuMainController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Core/Scenes/UI/PauseMenuMain.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/Core/Scenes/UI/PauseMenuMain.tscn" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/First Contact.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/Region Defender.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/First Contact.sln" beforeDir="false" afterPath="$PROJECT_DIR$/First Contact.sln" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/Core/Code/Autoloads/GameManager.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Core/Code/Entity/BasicEntity.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Core/Code/Entity/Core/LocalPlayerEntity.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Core/Code/Enums/PacketType.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Core/Code/Networking/Core/DisconnectPacket.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Core/Code/Registers/SceneRegistry.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Core/Code/States/ClientState.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Core/Code/States/GameState.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Core/Code/States/ServerState.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Core/Code/UIControllers/PauseMenuMainController.cs" root0="FORCE_HIGHLIGHTING" />
+  </component>
+  <component name="MarkdownSettingsMigration">
+    <option name="stateVersion" value="1" />
+  </component>
+  <component name="ProjectId" id="2J4d7v3xu01ai6agxv2VFp89fdC" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ASKED_ADD_EXTERNAL_FILES&quot;: &quot;true&quot;,
+    &quot;ASKED_SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  },
+  &quot;keyToStringList&quot;: {
+    &quot;rider.external.source.directories&quot;: [
+      &quot;C:\\Users\\eleme\\AppData\\Roaming\\JetBrains\\Rider2022.3\\resharper-host\\DecompilerCache&quot;,
+      &quot;C:\\Users\\eleme\\AppData\\Roaming\\JetBrains\\Rider2022.3\\resharper-host\\SourcesCache&quot;,
+      &quot;C:\\Users\\eleme\\AppData\\Local\\Symbols\\src&quot;
+    ]
+  }
+}</component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="90225ded-cdff-4ba2-ba33-c94e9a902f59" name="Changes" comment="" />
+      <created>1671341128417</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1671341128417</updated>
+      <workItem from="1671341132236" duration="848000" />
+      <workItem from="1671356934851" duration="1161000" />
+      <workItem from="1671457669349" duration="662000" />
+      <workItem from="1671494464797" duration="53000" />
+      <workItem from="1671494549505" duration="674000" />
+      <workItem from="1671495320084" duration="5463000" />
+      <workItem from="1671508155171" duration="7922000" />
+      <workItem from="1671683655965" duration="9000" />
+      <workItem from="1671683689095" duration="807000" />
+      <workItem from="1671742454096" duration="2055000" />
+      <workItem from="1671805706454" duration="2263000" />
+      <workItem from="1671939890274" duration="6183000" />
+      <workItem from="1672024637658" duration="3761000" />
+      <workItem from="1672062976018" duration="1670000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="UnityUnitTestConfiguration" currentTestLauncher="NUnit" />
+  <component name="VcsManagerConfiguration">
+    <option name="ADD_EXTERNAL_FILES_SILENTLY" value="true" />
+    <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
+  </component>
+</project>

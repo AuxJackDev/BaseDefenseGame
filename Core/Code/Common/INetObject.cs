@@ -1,4 +1,4 @@
-namespace FirstContact.Core.Code.Common
+namespace RegionDefender.Core.Code.Common
 {
     public interface INetObject
     {

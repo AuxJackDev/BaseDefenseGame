@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
 
-using FirstContact.Core.Code.Enums;
-using FirstContact.Core.Code.Networking;
+using RegionDefender.Core.Code.Enums;
+using RegionDefender.Core.Code.Networking;
 
 using LiteNetLib.Utils;
 
-namespace FirstContact.Core.Code.Registers;
+namespace RegionDefender.Core.Code.Registers;
 
 public class PacketRegistry
 {

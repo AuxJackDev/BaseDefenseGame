@@ -1,10 +1,10 @@
 ﻿using System;
 
-using FirstContact.Core.Code.Enums.EntityStatus;
+using RegionDefender.Core.Code.Enums.EntityStatus;
 
 using LiteNetLib.Utils;
 
-namespace FirstContact.Core.Code.Networking.Core.Entity
+namespace RegionDefender.Core.Code.Networking.Core.Entity
 {
     public class EntityMoveDirectionPacket : GamePacket
     {

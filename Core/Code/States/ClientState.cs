@@ -1,19 +1,19 @@
 ﻿using System.Net;
 using System.Net.Sockets;
 
-using FirstContact.Core.Code.Enums;
-using FirstContact.Core.Code.Exceptions;
-using FirstContact.Core.Code.Networking;
-using FirstContact.Core.Code.Networking.Core;
-using FirstContact.Core.Code.Networking.Core.Entity;
+using RegionDefender.Core.Code.Enums;
+using RegionDefender.Core.Code.Exceptions;
+using RegionDefender.Core.Code.Networking;
+using RegionDefender.Core.Code.Networking.Core;
+using RegionDefender.Core.Code.Networking.Core.Entity;
 
 using Godot;
 
 using LiteNetLib;
 
-namespace FirstContact.Core.Code.States
+namespace RegionDefender.Core.Code.States
 {
-    public partial class ClientState : GameState
+    public partial class ClientState : RegionDefender.Core.Code.States.GameState
     {
         protected override void OnEnable( )
         {

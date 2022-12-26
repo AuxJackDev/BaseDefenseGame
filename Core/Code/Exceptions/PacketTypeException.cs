@@ -1,6 +1,6 @@
 using System;
 
-namespace FirstContact.Core.Code.Exceptions
+namespace RegionDefender.Core.Code.Exceptions
 {
     public class PacketTypeException : Exception
     {

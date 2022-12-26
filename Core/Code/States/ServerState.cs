@@ -2,19 +2,20 @@
 using System.Collections.Generic;
 using System.Linq;
 
-using FirstContact.Core.Code.Entity;
-using FirstContact.Core.Code.Entity.Core;
-using FirstContact.Core.Code.Enums;
-using FirstContact.Core.Code.Exceptions;
-using FirstContact.Core.Code.Networking;
-using FirstContact.Core.Code.Networking.Core;
-using FirstContact.Core.Code.Networking.Core.Entity;
+using RegionDefender.Core.Code.Entity;
+using RegionDefender.Core.Code.Entity.Core;
+using RegionDefender.Core.Code.Enums;
+using RegionDefender.Core.Code.Exceptions;
+using RegionDefender.Core.Code.Networking;
+using RegionDefender.Core.Code.Networking.Core;
+using RegionDefender.Core.Code.Networking.Core.Entity;
+using RegionDefender.Core.Code.States;
 
 using Godot;
 
 using LiteNetLib;
 
-namespace FirstContact.Core.Code.States
+namespace RegionDefender.Core.Code.States
 {
     public partial class ServerState : GameState
     {

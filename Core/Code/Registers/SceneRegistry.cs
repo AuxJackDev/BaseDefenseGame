@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 using Godot;
 
-namespace FirstContact.Core.Code.Registers
+namespace RegionDefender.Core.Code.Registers
 {
     public class SceneRegistry
     {

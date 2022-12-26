@@ -1,6 +1,6 @@
 using LiteNetLib.Utils;
 
-namespace FirstContact.Core.Code.Networking.Core
+namespace RegionDefender.Core.Code.Networking.Core
 {
     public class AuthMePacket : GamePacket
     {

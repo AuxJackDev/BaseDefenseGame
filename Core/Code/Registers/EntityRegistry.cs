@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
 
-using FirstContact.Core.Code.Entity;
-using FirstContact.Core.Code.Enums;
+using RegionDefender.Core.Code.Entity;
+using RegionDefender.Core.Code.Enums;
 
 using Godot;
 
-namespace FirstContact.Core.Code.Registers
+namespace RegionDefender.Core.Code.Registers
 {
     public class EntityRegistry
     {

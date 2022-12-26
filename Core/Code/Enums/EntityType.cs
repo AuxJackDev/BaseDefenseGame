@@ -1,4 +1,4 @@
-namespace FirstContact.Core.Code.Enums
+namespace RegionDefender.Core.Code.Enums
 {
     public enum EntityType : byte
     {

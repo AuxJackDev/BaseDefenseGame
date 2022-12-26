@@ -1,9 +1,14 @@
-using FirstContact.Core.Code.Autoloads;
-using FirstContact.Core.Code.Data;
+using RegionDefender.Core.Code.Autoloads;
+using RegionDefender.Core.Code.Data;
+using RegionDefender.Core.Code.Networking.Core;
+using RegionDefender.Core.Code.States;
 
 using Godot;
 
-namespace FirstContact.Core.Code.UIControllers;
+using ClientState = RegionDefender.Core.Code.States.ClientState;
+using GameManager = RegionDefender.Core.Code.Autoloads.GameManager;
+
+namespace RegionDefender.Core.Code.UIControllers;
 
 public partial class PauseMenuMainController : Control
 {
@@ -14,31 +19,36 @@ public partial class PauseMenuMainController : Control
 		_mouseSenseLabelNode = GetNode( "BackgroundPanel" ).GetNode<Label>( "MouseSensLabel" );
 		_mouseSenseSliderNode = _mouseSenseLabelNode.GetNode<HSlider>( "HSlider" );
 
-		int percentVal = Mathf.RoundToInt( GameManager.UserConfig.MouseSensitivity * 100f );
-		//_mouseSenseLabelNode.Text = $"Current: {percentVal}";
-		_mouseSenseSliderNode.Value = percentVal;
+		_mouseSenseSliderNode.Value = GameManager.UserConfig.MouseSensitivity;
 
-	}
-
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
-	{
 	}
 	
 	public void OnMouseSenseSliderChanged( float newValue )
 	{
-		if ( lastValue != newValue )
-		{
-			lastValue = newValue;
+		if ( !Mathf.IsEqualApprox( lastValue, newValue ) ) 
+			return;
+		
+		
+		lastValue = newValue;
 
-			float cleanVal = Mathf.Clamp( newValue * 0.01f, 0.1f, 1f );
+		float cleanVal = Mathf.Clamp( newValue * 0.01f, 0.1f, 1f );
 			
-			UserConfigData config = GameManager.UserConfig;
-			config.MouseSensitivity = cleanVal;
-			GameManager.SaveConfigData( config );
+		UserConfigData config = GameManager.UserConfig;
+		config.MouseSensitivity = cleanVal;
+		GameManager.SaveConfigData( config );
 
-			_mouseSenseLabelNode.Text = $"Current: { Mathf.RoundToInt( cleanVal * 100f ) }";
+		_mouseSenseLabelNode.Text = $"Current: { Mathf.RoundToInt( cleanVal * 100f ) }";
+	}
+	private void OnQuitButtonPressed( )
+	{
+		if ( GameManager.GameState is ClientState clientState )
+		{
+			clientState.SendPacketReliable( new DisconnectPacket(  )
+			{
+				Reason = "Quitting",
+			});
 		}
+		GetTree(  ).Quit( );
 	}
 
 	private float lastValue = 50;

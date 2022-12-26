@@ -1,4 +1,4 @@
-namespace FirstContact.Core.Code.Enums;
+namespace RegionDefender.Core.Code.Enums;
 
 public enum PacketType : byte
 {
@@ -10,6 +10,7 @@ public enum PacketType : byte
 	AuthMe,
 	Heartbeat,
 	SetupClient,
+	Disconnect,
 
 	// Entity Management
 	SpawnEntity,

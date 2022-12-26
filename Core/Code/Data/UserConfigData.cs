@@ -1,4 +1,4 @@
-﻿namespace FirstContact.Core.Code.Data
+﻿namespace RegionDefender.Core.Code.Data
 {
     public class UserConfigData
     {

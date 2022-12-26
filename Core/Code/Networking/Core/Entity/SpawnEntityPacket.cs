@@ -1,10 +1,10 @@
 using System;
 
-using FirstContact.Core.Code.Enums;
+using RegionDefender.Core.Code.Enums;
 
 using LiteNetLib.Utils;
 
-namespace FirstContact.Core.Code.Networking.Core.Entity
+namespace RegionDefender.Core.Code.Networking.Core.Entity
 {
     public class SpawnEntityPacket : GamePacket
     {
