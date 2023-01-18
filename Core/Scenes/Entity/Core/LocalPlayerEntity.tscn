@@ -12,6 +12,7 @@ script = ExtResource("1_2c8k5")
 [node name="MenuSocket" type="Node3D" parent="."]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+cast_shadow = 0
 mesh = SubResource("CapsuleMesh_0l3if")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]

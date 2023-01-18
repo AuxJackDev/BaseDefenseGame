@@ -98,9 +98,9 @@ namespace RegionDefender.Core.Code.Entity.Core
             }
         }
 
-        public override void OnSync( )
+        public override void OnSync( bool forceFull = false )
         {
-            base.OnSync( );
+            base.OnSync( forceFull );
         }
 
         public override void _UnhandledInput( InputEvent @event )

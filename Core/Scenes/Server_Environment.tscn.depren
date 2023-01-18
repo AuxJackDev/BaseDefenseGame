@@ -1,0 +1,4 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" uid="uid://dpu4d2oqejctu" path="res://Core/Scenes/Maps/Core/DevMap/DevMap.tscn" id="1_bjx7w"]
+[ext_resource type="Script" path="res://Core/Code/States/ServerState.cs" id="1_e4c1b"]

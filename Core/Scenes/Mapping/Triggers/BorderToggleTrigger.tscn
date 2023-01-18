@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://cx7ljoiw75awm"]
+
+[ext_resource type="Script" path="res://Core/Code/Mapping/Triggers/BorderToggleTrigger.cs" id="1_aeedk"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fvsv1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k3wr8"]
+transparency = 1
+albedo_color = Color(0.941176, 0.729412, 0, 0.529412)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yw77n"]
+material = SubResource("StandardMaterial3D_k3wr8")
+
+[node name="BorderToggleTrigger" type="Area3D"]
+script = ExtResource("1_aeedk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("BoxShape3D_fvsv1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_yw77n")
+skeleton = NodePath("")
+
+[connection signal="body_entered" from="." to="." method="OnBodyEntered"]

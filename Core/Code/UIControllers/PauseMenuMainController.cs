@@ -19,25 +19,19 @@ public partial class PauseMenuMainController : Control
 		_mouseSenseLabelNode = GetNode( "BackgroundPanel" ).GetNode<Label>( "MouseSensLabel" );
 		_mouseSenseSliderNode = _mouseSenseLabelNode.GetNode<HSlider>( "HSlider" );
 
-		_mouseSenseSliderNode.Value = GameManager.UserConfig.MouseSensitivity;
+		_mouseSenseSliderNode.Value = GameManager.UserConfig.MouseSensitivity * 100f;
 
 	}
 	
 	public void OnMouseSenseSliderChanged( float newValue )
 	{
-		if ( !Mathf.IsEqualApprox( lastValue, newValue ) ) 
-			return;
-		
-		
-		lastValue = newValue;
-
 		float cleanVal = Mathf.Clamp( newValue * 0.01f, 0.1f, 1f );
 			
 		UserConfigData config = GameManager.UserConfig;
 		config.MouseSensitivity = cleanVal;
 		GameManager.SaveConfigData( config );
 
-		_mouseSenseLabelNode.Text = $"Current: { Mathf.RoundToInt( cleanVal * 100f ) }";
+		_mouseSenseLabelNode.Text = $"Current: { Mathf.RoundToInt( cleanVal * 100f ) }%";
 	}
 	private void OnQuitButtonPressed( )
 	{
@@ -50,8 +44,6 @@ public partial class PauseMenuMainController : Control
 		}
 		GetTree(  ).Quit( );
 	}
-
-	private float lastValue = 50;
 
 	protected GameManager GameManager { get; private set; }
 	private HSlider _mouseSenseSliderNode;

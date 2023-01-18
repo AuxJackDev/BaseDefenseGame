@@ -13,6 +13,9 @@ using Godot;
 
 using Newtonsoft.Json;
 
+using RegionDefender.Core.Code.Networking.Core.Mapping;
+using RegionDefender.Core.Code.Networking.Core.UI;
+
 using GameState = RegionDefender.Core.Code.States.GameState;
 using LocalPlayerEntity = RegionDefender.Core.Code.Entity.Core.LocalPlayerEntity;
 
@@ -39,6 +42,15 @@ namespace RegionDefender.Core.Code.Autoloads
             Registry.Packets.Register<EntityRotatePacket>( PacketType.EntityRotate );
             Registry.Packets.Register<EntityStatePacket>( PacketType.EntityState );
             
+            // MAPPING Related Packets
+            Registry.Packets.Register<BorderStatusPacket>( PacketType.BorderStatus );
+            
+            // UI Related Packets
+            Registry.Packets.Register<NotificationPacket>( PacketType.Notification );
+            
+            
+            // ---- SCENES ----
+            Registry.Scenes.Register( Registry.ScenePathTable["border_wall"] );
             
             // ---- ENTITIES ----
             // Local Player
@@ -50,9 +62,9 @@ namespace RegionDefender.Core.Code.Autoloads
             Registry.Entities.Register<PlayerEntity>( EntityType.Player, "res://Core/Scenes/Entity/Core/PlayerEntity.tscn" );
         }
         
-        protected override void OnEnable( )
+        protected override void Load( )
         {
-            base.OnEnable( );
+            base.Load( );
             if ( OS.HasFeature( "server" ) )
             {
                 IsServer = true;
@@ -60,6 +72,7 @@ namespace RegionDefender.Core.Code.Autoloads
             RegisterDefaults(  );
 
             LoadConfigData( );
+            UserConfig.Username = UserConfig.Username;
             SaveConfigData( UserConfig );
             
             Viewport root = GetTree( ).Root;
@@ -76,7 +89,7 @@ namespace RegionDefender.Core.Code.Autoloads
             }
             else
             {
-                GotoScene( ClientEnvScenePath, true );
+                GotoScene( ClientMainMenuScenePath, false );
             }
             
         }
@@ -102,13 +115,13 @@ namespace RegionDefender.Core.Code.Autoloads
                 UserConfig = _jsonSerializer.Deserialize<UserConfigData>( tr ) ?? new UserConfigData( );
             }
         }
-        protected override void OnDisable( )
+        protected override void Unload( )
         {
             
-            base.OnDisable( );
+            base.Unload( );
         }
 
-        protected void GotoScene( string fullPath, bool isEnvChange = false )
+        public void GotoScene( string fullPath, bool isEnvChange = false )
         {
             CallDeferred( nameof(DeferredGotoScene), fullPath, isEnvChange );
         }
@@ -155,7 +168,8 @@ namespace RegionDefender.Core.Code.Autoloads
 
         public UserConfigData UserConfig { get; protected set; } = new UserConfigData( );
 
-        readonly private string ServerEnvScenePath = "res://Core/Scenes/Server_Environment.tscn";
-        readonly private string ClientEnvScenePath = "res://Core/Scenes/Client_Environment.scn";
+        public const string ServerEnvScenePath = "res://Core/Scenes/Server_Environment.tscn";
+        public const string ClientEnvScenePath = "res://Core/Scenes/Client_Environment.scn";
+        public const string ClientMainMenuScenePath = "res://Core/Scenes/UI/MainMenuUI/Client_MainMenu.tscn";
     }
 }

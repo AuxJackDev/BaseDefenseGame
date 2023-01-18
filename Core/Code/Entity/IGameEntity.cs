@@ -1,3 +1,5 @@
+using Godot;
+
 using RegionDefender.Core.Code.Common;
 
 namespace RegionDefender.Core.Code.Entity

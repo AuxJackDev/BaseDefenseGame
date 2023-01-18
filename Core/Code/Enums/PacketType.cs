@@ -25,4 +25,8 @@ public enum PacketType : byte
 	// Structures
 
 	// Mapping
+	BorderStatus,
+	
+	// UI
+	Notification,
 }

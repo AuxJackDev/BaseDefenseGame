@@ -21,9 +21,9 @@ namespace RegionDefender.Core.Code.States
     {
         private const int MaxPlayerCount = 10;
         
-        protected override void OnEnable( )
+        protected override void Load( )
         {
-            base.OnEnable( );
+            base.Load( );
 
             _netManager.Start( 5223 );
 
@@ -33,11 +33,20 @@ namespace RegionDefender.Core.Code.States
             _netListener.PeerDisconnectedEvent += OnPeerDisconnected;
             
             GameManager.Registry.Packets.GetPacketCached( PacketType.AuthMe ).PacketEvent += OnAuthMePacket;
-        }
-        protected override void OnDisable( )
-        {
             
-            base.OnDisable( );
+            MapRoot.SetBorderActive( true );
+        }
+        protected override void Unload( )
+        {
+            _netListener.NetworkReceiveEvent -= OnNetReceived;
+            _netListener.ConnectionRequestEvent -= OnNetConnectionRequested;
+            _netListener.PeerConnectedEvent -= OnPeerConnected;
+            _netListener.PeerDisconnectedEvent -= OnPeerDisconnected;
+            
+            GameManager.Registry.Packets.GetPacketCached( PacketType.AuthMe ).PacketEvent -= OnAuthMePacket;
+            
+            _netManager.Stop( );
+            base.Unload( );
         }
         private void OnAuthMePacket( object source, GamePacketEventArgs e )
         {
@@ -49,6 +58,8 @@ namespace RegionDefender.Core.Code.States
             // Assume client passed for debug purposes...
             PlayerEntity playerEntity = SpawnEntity<PlayerEntity>( EntityType.Player, e.SourceNetId );
             _playerEntities.Add( playerEntity.NetId, playerEntity );
+            
+            playerEntity.Username = packet.Username;
 
             SendPacketReliable( new SetupClientPacket( )
             {
@@ -60,7 +71,6 @@ namespace RegionDefender.Core.Code.States
             
             // Tell everyone except this client to spawn a new PlayerEntity with this clients NetId.
             // This client needs to spawn a LocalPlayerEntity, not a PlayerEntity. So we have to send that separately
-            Vector3 spawnPos = new Vector3( 0f, 10f, 0f );
             SendGlobalPacketReliable( new SpawnEntityPacket(  )
             {
                 EntityType = EntityType.Player,
@@ -81,13 +91,11 @@ namespace RegionDefender.Core.Code.States
                 }, playerPeer);
             }
             
-            SendGlobalPacketReliable( new EntityTeleportPacket(  )
-            {
-                NetId = playerEntity.NetId,
-                Position = spawnPos,
-                Time = DateTime.UtcNow.AddSeconds( 2 ),
-            });
-            playerEntity.ForceTeleportTo( spawnPos );
+            MapRoot.UpdateClient( playerEntity.NetId );
+            
+            playerEntity.Revive(  );
+            
+            GD.Print( $"User joined with name of '{playerEntity.Username}'!" );
         }
         
         private void OnNetReceived( NetPeer peer, NetPacketReader reader, byte channel, DeliveryMethod deliveryMethod )

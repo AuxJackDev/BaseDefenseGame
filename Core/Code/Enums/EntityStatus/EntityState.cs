@@ -9,5 +9,7 @@ namespace RegionDefender.Core.Code.Enums.EntityStatus
         
         Jump = 1,
         Sprint = 2,
+        
+        Frozen = 4,
     }
 }

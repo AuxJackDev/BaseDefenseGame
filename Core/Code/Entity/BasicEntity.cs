@@ -126,11 +126,16 @@ namespace RegionDefender.Core.Code.Entity
                 velocity.z = Mathf.MoveToward(Velocity.z, 0, speed);
             }
 
+            if ( State.HasFlag( EntityState.Frozen ) )
+            {
+                velocity.x = Mathf.MoveToward(Velocity.x, 0, speed);
+                velocity.z = Mathf.MoveToward(Velocity.z, 0, speed);
+            }
             Velocity = velocity;
             MoveAndSlide();
         }
 
-        public virtual void OnSync( )
+        public virtual void OnSync( bool forceFull = false )
         {
             if ( GameManager.IsServer )
             {
@@ -141,15 +146,21 @@ namespace RegionDefender.Core.Code.Entity
                 if ( this is PlayerEntity playerEntity )
                 {
                     foundPlayer = playerEntity;
-                    if ( ( DateTime.UtcNow - _lastOverrideClientTeleportTime ).TotalSeconds < 5f )
+                    if ( ( DateTime.UtcNow - _lastOverrideClientTeleportTime ).TotalSeconds < 5f  && !forceFull )
                     {
                         toSkip = serverState.GetPeerFromEntity( playerEntity );
                     }
-                    else
+                    else if( !forceFull )
                     {
                         _lastOverrideClientTeleportTime = DateTime.UtcNow;
                     }
                 }
+                
+                serverState.SendGlobalPacketReliable( new EntityStatePacket(  )
+                {
+                    NetId = NetId,
+                    State = State,
+                });
                 
                 serverState.SendGlobalPacketReliable( new EntityTeleportPacket(  )
                 {
@@ -187,11 +198,16 @@ namespace RegionDefender.Core.Code.Entity
             }
         }
 
-        public void ForceTeleportTo( Vector3 position )
+        public void ForceTeleportTo( Vector3 position, bool sync = false )
         {
             Transform3D bufferTransform = GlobalTransform;
             bufferTransform.origin = position;
             GlobalTransform = bufferTransform;
+
+            if ( sync )
+            {
+                OnSync( true );
+            }
         }
         
         private void OnEntityState( object source, GamePacketEventArgs e )
@@ -206,6 +222,16 @@ namespace RegionDefender.Core.Code.Entity
 
                 State = packet.State;
             }
+            else
+            {
+                if ( e.SourceNetId != 0 || packet.NetId != 0 )
+                    return;
+                State = packet.State;
+            }
+
+            if ( packet.NetId != NetId || ( GameManager.IsServer && e.SourceNetId != NetId ) || ( !GameManager.IsServer && e.SourceNetId != 0 ) )
+                return;
+            State = packet.State;
         }
         private void OnEntityRotatePacket( object source, GamePacketEventArgs e )
         {
