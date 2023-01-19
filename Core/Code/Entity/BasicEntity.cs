@@ -41,10 +41,7 @@ namespace RegionDefender.Core.Code.Entity
             GameManager.Registry.Packets.GetPacketCached( PacketType.EntityMoveDirection ).PacketEvent += OnEntityMoveDirectionPacket;
             GameManager.Registry.Packets.GetPacketCached( PacketType.EntityTeleport ).PacketEvent += OnEntityTeleportPacket;
             GameManager.Registry.Packets.GetPacketCached( PacketType.EntityRotate ).PacketEvent += OnEntityRotatePacket;
-            if ( GameManager.IsServer )
-            {
-                GameManager.Registry.Packets.GetPacketCached( PacketType.EntityState ).PacketEvent += OnEntityState;
-            }
+            GameManager.Registry.Packets.GetPacketCached( PacketType.EntityState ).PacketEvent += OnEntityState;
         }
         public override void _ExitTree( )
         {
@@ -53,10 +50,7 @@ namespace RegionDefender.Core.Code.Entity
             GameManager.Registry.Packets.GetPacketCached( PacketType.EntityMoveDirection ).PacketEvent -= OnEntityMoveDirectionPacket;
             GameManager.Registry.Packets.GetPacketCached( PacketType.EntityTeleport ).PacketEvent -= OnEntityTeleportPacket;
             GameManager.Registry.Packets.GetPacketCached( PacketType.EntityRotate ).PacketEvent -= OnEntityRotatePacket;
-            if ( GameManager.IsServer )
-            {
-                GameManager.Registry.Packets.GetPacketCached( PacketType.EntityState ).PacketEvent -= OnEntityState;
-            }
+            GameManager.Registry.Packets.GetPacketCached( PacketType.EntityState ).PacketEvent -= OnEntityState;
         }
 
 
@@ -130,6 +124,7 @@ namespace RegionDefender.Core.Code.Entity
             {
                 velocity.x = Mathf.MoveToward(Velocity.x, 0, speed);
                 velocity.z = Mathf.MoveToward(Velocity.z, 0, speed);
+                velocity.y = 0f;
             }
             Velocity = velocity;
             MoveAndSlide();
@@ -141,27 +136,37 @@ namespace RegionDefender.Core.Code.Entity
             {
                 ServerState serverState = (ServerState)GameManager.GameState;
 
+                bool teleportTimerFired = false;
+                // Check that the timer has elapsed 5+ seconds AND we arnt forcing a sync.
+                if ( ( DateTime.UtcNow - _lastOverrideClientTeleportTime ).TotalSeconds >=  5f )
+                {
+                    teleportTimerFired = true;
+                    _lastOverrideClientTeleportTime = DateTime.UtcNow;
+                }
+                
+                // This code below confused me when I came back to it a few weeks into the project.
+                // Turns out its suppose to update everyone every OnSync, but skip the
+                // player that owns this Entity so we arnt constantly telling him where he should be
+                // and fighting the controller. Instead, we tell him every 5 seconds.
                 NetPeer toSkip = null;
                 PlayerEntity foundPlayer = null;
                 if ( this is PlayerEntity playerEntity )
                 {
                     foundPlayer = playerEntity;
-                    if ( ( DateTime.UtcNow - _lastOverrideClientTeleportTime ).TotalSeconds < 5f  && !forceFull )
+                    if ( !teleportTimerFired )
                     {
                         toSkip = serverState.GetPeerFromEntity( playerEntity );
                     }
-                    else if( !forceFull )
-                    {
-                        _lastOverrideClientTeleportTime = DateTime.UtcNow;
-                    }
                 }
+                if ( forceFull )
+                    toSkip = null;
                 
                 serverState.SendGlobalPacketReliable( new EntityStatePacket(  )
                 {
                     NetId = NetId,
                     State = State,
                 });
-                
+
                 serverState.SendGlobalPacketReliable( new EntityTeleportPacket(  )
                 {
                     NetId = NetId,
@@ -169,6 +174,7 @@ namespace RegionDefender.Core.Code.Entity
                     Velocity = Velocity,
                     Time = DateTime.UtcNow,
                 }, toSkip);
+                
                 serverState.SendGlobalPacketReliable( new EntityRotatePacket(  )
                 {
                     NetId = NetId,
@@ -215,6 +221,7 @@ namespace RegionDefender.Core.Code.Entity
             if ( e.Packet is not EntityStatePacket packet )
                 throw new PacketTypeException( );
 
+            /*
             if ( GameManager.IsServer )
             {
                 if ( e.SourceNetId != NetId || packet.NetId != NetId )
@@ -224,11 +231,13 @@ namespace RegionDefender.Core.Code.Entity
             }
             else
             {
-                if ( e.SourceNetId != 0 || packet.NetId != 0 )
+                if ( e.SourceNetId != 0 || packet.NetId != NetId )
                     return;
                 State = packet.State;
-            }
-
+            }*/
+            // For some reason the exact same code was written twice.
+            // I commented out the more messy one on 1/18/23 but...???
+            
             if ( packet.NetId != NetId || ( GameManager.IsServer && e.SourceNetId != NetId ) || ( !GameManager.IsServer && e.SourceNetId != 0 ) )
                 return;
             State = packet.State;

@@ -4,6 +4,10 @@ namespace RegionDefender.Core.Code.Common
 {
     public abstract partial class NodeLoadable : Node
     {
+        protected virtual void PreLoad( )
+        {
+            
+        }
         protected virtual void Load( )
         {
             
@@ -13,6 +17,11 @@ namespace RegionDefender.Core.Code.Common
             
         }
 
+        public override void _EnterTree( )
+        {
+            base._EnterTree( );
+            PreLoad(  );
+        }
         public override void _Ready( )
         {
             base._Ready( );

@@ -33,8 +33,6 @@ namespace RegionDefender.Core.Code.States
             _netListener.PeerDisconnectedEvent += OnPeerDisconnected;
             
             GameManager.Registry.Packets.GetPacketCached( PacketType.AuthMe ).PacketEvent += OnAuthMePacket;
-            
-            MapRoot.SetBorderActive( true );
         }
         protected override void Unload( )
         {
@@ -48,6 +46,27 @@ namespace RegionDefender.Core.Code.States
             _netManager.Stop( );
             base.Unload( );
         }
+
+        public override void _Process( double delta )
+        {
+            base._Process( delta );
+            
+            // Alright, so I couldn't figure out a "good" way to handle
+            // the race condition where the server is ready before the map
+            // and therefore couldn't do setup. So my solution was
+            // to do a timer that calls the Setup function after 3 seconds.
+            // This was done on 01/28/2023 so we'll see how well it holds up.
+            if ( setupMapWaitTimer > 0f )
+            {
+                setupMapWaitTimer -= (float)delta;
+            }
+            else if(setupMapWaitTimer > -49f)
+            {
+                MapRoot.Setup( );
+                setupMapWaitTimer = -50f;
+            }
+        }
+
         private void OnAuthMePacket( object source, GamePacketEventArgs e )
         {
             if ( e.Packet is not AuthMePacket packet )
@@ -92,7 +111,8 @@ namespace RegionDefender.Core.Code.States
             }
             
             MapRoot.UpdateClient( playerEntity.NetId );
-            
+
+            playerEntity.ForceTeleportTo( new Vector3( 0f, 10f, 5f ), true );
             playerEntity.Revive(  );
             
             GD.Print( $"User joined with name of '{playerEntity.Username}'!" );
@@ -199,5 +219,7 @@ namespace RegionDefender.Core.Code.States
 
         protected readonly Dictionary<uint, PlayerEntity> _playerEntities = new Dictionary<uint, PlayerEntity>( );
         protected readonly Dictionary<NetPeer, uint> _playerPeers = new Dictionary<NetPeer, uint>( );
+
+        private float setupMapWaitTimer = 3f;
     }
 }

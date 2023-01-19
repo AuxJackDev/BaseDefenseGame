@@ -29,6 +29,12 @@ namespace RegionDefender.Core.Code.Mapping.Maps
                 GameManager.Registry.Packets.GetPacketCached( PacketType.BorderStatus ).PacketEvent -= OnBorderStatusPacket;
             }
         }
+
+        public virtual void Setup( )
+        {
+            SetBorderActive( true );
+        }
+        
         public virtual void UpdateClient( uint netId )
         {
             if ( !GameManager.IsServer )

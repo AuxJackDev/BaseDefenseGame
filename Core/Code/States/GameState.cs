@@ -21,11 +21,12 @@ namespace RegionDefender.Core.Code.States
     public abstract partial class GameState : NodeLoadable
     {
         
+        protected override void PreLoad( )
+        {
+            GameManager = GetNode<GameManager>( "/root/GameManager" );
+        }
         protected override void Load( )
         {
-            base.Load( );
-            GameManager = GetNode<GameManager>( "/root/GameManager" );
-
             _netManager = new NetManager( _netListener )
             {
                 IPv6Mode = IPv6Mode.Disabled,

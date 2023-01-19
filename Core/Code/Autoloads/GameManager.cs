@@ -69,6 +69,10 @@ namespace RegionDefender.Core.Code.Autoloads
             {
                 IsServer = true;
             }
+            // The following line is to force the game into server mode
+            // for testing in the editor
+            //IsServer = true;
+            
             RegisterDefaults(  );
 
             LoadConfigData( );
@@ -145,6 +149,10 @@ namespace RegionDefender.Core.Code.Autoloads
             if ( isEnvChange )
             {
                 GameState = _currentSceneRoot.GetNode<GameState>( "GameState" );
+            }
+            else
+            {
+                GameState = null;
             }
         }
 
