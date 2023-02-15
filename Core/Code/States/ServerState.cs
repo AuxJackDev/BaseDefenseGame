@@ -25,7 +25,7 @@ namespace RegionDefender.Core.Code.States
         {
             base.Load( );
 
-            _netManager.Start( 5223 );
+            _netManager.Start(8778);
 
             _netListener.NetworkReceiveEvent += OnNetReceived;
             _netListener.ConnectionRequestEvent += OnNetConnectionRequested;

@@ -25,6 +25,9 @@ namespace RegionDefender.Core.Code.Autoloads
     {
         private const string ConfigFileName = "UserConfig.json";
         
+        /// <summary>
+        /// Register the common(server & client) registry entries
+        /// </summary>
         private void RegisterDefaults( )
         {
             // ---- PACKETS ----
@@ -48,20 +51,24 @@ namespace RegionDefender.Core.Code.Autoloads
             // UI Related Packets
             Registry.Packets.Register<NotificationPacket>( PacketType.Notification );
             
-            
+
+
             // ---- SCENES ----
             Registry.Scenes.Register( Registry.ScenePathTable["border_wall"] );
             
             // ---- ENTITIES ----
             // Local Player
-            Registry.Scenes.Register( "res://Core/Scenes/Entity/Core/LocalPlayerEntity.tscn" );
-            Registry.Entities.Register<LocalPlayerEntity>( EntityType.LocalPlayer,"res://Core/Scenes/Entity/Core/LocalPlayerEntity.tscn"  );
+            Registry.Scenes.Register( Registry.ScenePathTable["local_player_entity"] );
+            Registry.Entities.Register<LocalPlayerEntity>( EntityType.LocalPlayer, Registry.ScenePathTable["local_player_entity"] );
             
             // Player
-            Registry.Scenes.Register( "res://Core/Scenes/Entity/Core/PlayerEntity.tscn" );
-            Registry.Entities.Register<PlayerEntity>( EntityType.Player, "res://Core/Scenes/Entity/Core/PlayerEntity.tscn" );
+            Registry.Scenes.Register( Registry.ScenePathTable["player_entity"] );
+            Registry.Entities.Register<PlayerEntity>( EntityType.Player, Registry.ScenePathTable["player_entity"]);
         }
         
+        /// <summary>
+        /// Called when this node is loaded by the engine
+        /// </summary>
         protected override void Load( )
         {
             base.Load( );
@@ -97,6 +104,9 @@ namespace RegionDefender.Core.Code.Autoloads
             }
             
         }
+        /// <summary>
+        /// Saves the given UserConfigData to the preset ConfigFileName and sets the cached UserConfig to it.
+        /// </summary>
         public void SaveConfigData( UserConfigData config )
         {
             using StreamWriter sw = new StreamWriter( $"./{ConfigFileName}" );
@@ -119,16 +129,24 @@ namespace RegionDefender.Core.Code.Autoloads
                 UserConfig = _jsonSerializer.Deserialize<UserConfigData>( tr ) ?? new UserConfigData( );
             }
         }
+        /// <summary>
+        /// Called when this node is removed by the engine
+        /// </summary>
         protected override void Unload( )
         {
             
             base.Unload( );
         }
-
+        /// <summary>
+        /// Calls GotoScene as deferred via the DeferredGotoScene() method
+        /// </summary>
         public void GotoScene( string fullPath, bool isEnvChange = false )
         {
             CallDeferred( nameof(DeferredGotoScene), fullPath, isEnvChange );
         }
+        /// <summary>
+        /// Changes the scene to the given scene path. If isEnvChange then set our GameState node reference. If not, clear it.
+        /// </summary>
         private void DeferredGotoScene( string fullPath, bool isEnvChange = false )
         {
             // It is now safe to remove the current scene

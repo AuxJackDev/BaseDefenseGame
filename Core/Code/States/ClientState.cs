@@ -22,7 +22,7 @@ namespace RegionDefender.Core.Code.States
         {
             base.Load( );
             _netManager.Start( );
-            _netManager.Connect( "venomcode.dev", 5223, NetworkKey );
+            _netManager.Connect( "venomcode.dev", 8778, NetworkKey );
             
             //_netListener.EVENT
             _netListener.NetworkReceiveEvent += OnNetReceived;
